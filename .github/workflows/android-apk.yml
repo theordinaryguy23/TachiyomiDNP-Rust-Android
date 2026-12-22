@@ -61,7 +61,7 @@ jobs:
           tool: cargo-apk
 
       - name: Build arm64-v8a APK
-        run: cargo apk build --release --lib --locked
+        run: cargo apk build --release --lib
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

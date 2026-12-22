@@ -151,6 +151,232 @@ pub struct HistoryEntry {
     pub last_read_at: i64,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ThemeMode {
+    Dark,
+    Amoled,
+    Light,
+}
+
+impl ThemeMode {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            ThemeMode::Dark => "dark",
+            ThemeMode::Amoled => "amoled",
+            ThemeMode::Light => "light",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Self {
+        match value {
+            "amoled" => ThemeMode::Amoled,
+            "light" => ThemeMode::Light,
+            _ => ThemeMode::Dark,
+        }
+    }
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            ThemeMode::Dark => "Dark",
+            ThemeMode::Amoled => "AMOLED",
+            ThemeMode::Light => "Light",
+        }
+    }
+
+    pub fn all() -> &'static [ThemeMode] {
+        &[ThemeMode::Dark, ThemeMode::Amoled, ThemeMode::Light]
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum AppTheme {
+    Default,
+    MidnightDusk,
+    Tako,
+    SapphireDusk,
+    FlatLime,
+    Strawberries,
+    Lavender,
+    YinYang,
+}
+
+impl AppTheme {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            AppTheme::Default => "default",
+            AppTheme::MidnightDusk => "midnight_dusk",
+            AppTheme::Tako => "tako",
+            AppTheme::SapphireDusk => "sapphire_dusk",
+            AppTheme::FlatLime => "flat_lime",
+            AppTheme::Strawberries => "strawberries",
+            AppTheme::Lavender => "lavender",
+            AppTheme::YinYang => "yin_yang",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Self {
+        match value {
+            "midnight_dusk" => AppTheme::MidnightDusk,
+            "tako" => AppTheme::Tako,
+            "sapphire_dusk" => AppTheme::SapphireDusk,
+            "flat_lime" => AppTheme::FlatLime,
+            "strawberries" => AppTheme::Strawberries,
+            "lavender" => AppTheme::Lavender,
+            "yin_yang" => AppTheme::YinYang,
+            _ => AppTheme::Default,
+        }
+    }
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            AppTheme::Default => "Default",
+            AppTheme::MidnightDusk => "Midnight Dusk",
+            AppTheme::Tako => "Tako",
+            AppTheme::SapphireDusk => "Sapphire Dusk",
+            AppTheme::FlatLime => "Flat Lime",
+            AppTheme::Strawberries => "Strawberries",
+            AppTheme::Lavender => "Lavender",
+            AppTheme::YinYang => "Yin Yang",
+        }
+    }
+
+    pub fn all() -> &'static [AppTheme] {
+        &[
+            AppTheme::Default,
+            AppTheme::MidnightDusk,
+            AppTheme::Tako,
+            AppTheme::SapphireDusk,
+            AppTheme::FlatLime,
+            AppTheme::Strawberries,
+            AppTheme::Lavender,
+            AppTheme::YinYang,
+        ]
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum LibraryDisplayMode {
+    CompactGrid,
+    ComfortableGrid,
+    List,
+}
+
+impl LibraryDisplayMode {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            LibraryDisplayMode::CompactGrid => "compact_grid",
+            LibraryDisplayMode::ComfortableGrid => "comfortable_grid",
+            LibraryDisplayMode::List => "list",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Self {
+        match value {
+            "comfortable_grid" => LibraryDisplayMode::ComfortableGrid,
+            "list" => LibraryDisplayMode::List,
+            _ => LibraryDisplayMode::CompactGrid,
+        }
+    }
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            LibraryDisplayMode::CompactGrid => "Compact grid",
+            LibraryDisplayMode::ComfortableGrid => "Comfortable grid",
+            LibraryDisplayMode::List => "List",
+        }
+    }
+
+    pub fn all() -> &'static [LibraryDisplayMode] {
+        &[
+            LibraryDisplayMode::CompactGrid,
+            LibraryDisplayMode::ComfortableGrid,
+            LibraryDisplayMode::List,
+        ]
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum LibrarySort {
+    Alphabetical,
+    LastRead,
+    DateAdded,
+}
+
+impl LibrarySort {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            LibrarySort::Alphabetical => "alpha",
+            LibrarySort::LastRead => "last_read",
+            LibrarySort::DateAdded => "date_added",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Self {
+        match value {
+            "last_read" => LibrarySort::LastRead,
+            "date_added" => LibrarySort::DateAdded,
+            _ => LibrarySort::Alphabetical,
+        }
+    }
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            LibrarySort::Alphabetical => "Alphabetically",
+            LibrarySort::LastRead => "Last read",
+            LibrarySort::DateAdded => "Date added",
+        }
+    }
+
+    pub fn all() -> &'static [LibrarySort] {
+        &[
+            LibrarySort::Alphabetical,
+            LibrarySort::LastRead,
+            LibrarySort::DateAdded,
+        ]
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ChapterSort {
+    SourceOrder,
+    NewestFirst,
+    OldestFirst,
+}
+
+impl ChapterSort {
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            ChapterSort::SourceOrder => "source",
+            ChapterSort::NewestFirst => "newest",
+            ChapterSort::OldestFirst => "oldest",
+        }
+    }
+
+    pub fn from_db(value: &str) -> Self {
+        match value {
+            "newest" => ChapterSort::NewestFirst,
+            "oldest" => ChapterSort::OldestFirst,
+            _ => ChapterSort::SourceOrder,
+        }
+    }
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            ChapterSort::SourceOrder => "Source order",
+            ChapterSort::NewestFirst => "Newest first",
+            ChapterSort::OldestFirst => "Oldest first",
+        }
+    }
+
+    pub fn cycle(&self) -> Self {
+        match self {
+            ChapterSort::SourceOrder => ChapterSort::NewestFirst,
+            ChapterSort::NewestFirst => ChapterSort::OldestFirst,
+            ChapterSort::OldestFirst => ChapterSort::SourceOrder,
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct AppSettings {
     pub aidoku_repo_url: String,
@@ -159,6 +385,12 @@ pub struct AppSettings {
     pub suwayomi_username: String,
     pub suwayomi_password: String,
     pub preferred_language: String,
+    pub theme_mode: ThemeMode,
+    pub app_theme: AppTheme,
+    pub library_display: LibraryDisplayMode,
+    pub library_sort: LibrarySort,
+    pub library_columns: u8, // 0 = auto
+    pub chapter_sort: ChapterSort,
 }
 
 impl Default for AppSettings {
@@ -170,6 +402,12 @@ impl Default for AppSettings {
             suwayomi_username: String::new(),
             suwayomi_password: String::new(),
             preferred_language: "id".to_string(),
+            theme_mode: ThemeMode::Dark,
+            app_theme: AppTheme::Default,
+            library_display: LibraryDisplayMode::CompactGrid,
+            library_sort: LibrarySort::Alphabetical,
+            library_columns: 0,
+            chapter_sort: ChapterSort::SourceOrder,
         }
     }
 }

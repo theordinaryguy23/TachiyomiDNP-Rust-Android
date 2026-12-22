@@ -2,6 +2,8 @@ pub mod app;
 pub mod db;
 pub mod model;
 pub mod sources;
+pub mod theme;
+pub mod ui_widgets;
 
 use chrono::Local;
 use std::fs::{self, OpenOptions};

@@ -1,5 +1,6 @@
 use crate::model::{
-    AppSettings, Category, HistoryEntry, LibraryManga, MangaDetails, ReadingMode, ReadingProgress,
+    AppSettings, AppTheme, Category, ChapterSort, HistoryEntry, LibraryDisplayMode, LibraryManga,
+    LibrarySort, MangaDetails, ReadingMode, ReadingProgress, ThemeMode,
 };
 use anyhow::{Context, Result};
 use chrono::Utc;
@@ -522,6 +523,14 @@ impl Database {
                 "suwayomi_username" => settings.suwayomi_username = val,
                 "suwayomi_password" => settings.suwayomi_password = val,
                 "preferred_language" => settings.preferred_language = val,
+                "theme_mode" => settings.theme_mode = ThemeMode::from_db(&val),
+                "app_theme" => settings.app_theme = AppTheme::from_db(&val),
+                "library_display" => settings.library_display = LibraryDisplayMode::from_db(&val),
+                "library_sort" => settings.library_sort = LibrarySort::from_db(&val),
+                "library_columns" => {
+                    settings.library_columns = val.parse::<u8>().unwrap_or(0).min(6);
+                }
+                "chapter_sort" => settings.chapter_sort = ChapterSort::from_db(&val),
                 _ => {}
             }
         }
@@ -529,6 +538,7 @@ impl Database {
     }
 
     pub fn save_settings(&self, settings: &AppSettings) -> Result<()> {
+        let cols_str = settings.library_columns.to_string();
         let pairs = [
             ("aidoku_repo_url", settings.aidoku_repo_url.trim()),
             ("reading_mode", settings.reading_mode.as_str()),
@@ -536,6 +546,12 @@ impl Database {
             ("suwayomi_username", settings.suwayomi_username.trim()),
             ("suwayomi_password", settings.suwayomi_password.as_str()),
             ("preferred_language", settings.preferred_language.trim()),
+            ("theme_mode", settings.theme_mode.as_str()),
+            ("app_theme", settings.app_theme.as_str()),
+            ("library_display", settings.library_display.as_str()),
+            ("library_sort", settings.library_sort.as_str()),
+            ("library_columns", cols_str.as_str()),
+            ("chapter_sort", settings.chapter_sort.as_str()),
         ];
         let tx = self.conn.unchecked_transaction()?;
         for (k, v) in pairs {
@@ -651,6 +667,12 @@ mod tests {
             suwayomi_username: "admin".to_string(),
             suwayomi_password: "secret".to_string(),
             preferred_language: "id".to_string(),
+            theme_mode: ThemeMode::Amoled,
+            app_theme: AppTheme::Lavender,
+            library_display: LibraryDisplayMode::ComfortableGrid,
+            library_sort: LibrarySort::LastRead,
+            library_columns: 3,
+            chapter_sort: ChapterSort::NewestFirst,
         };
         db.save_settings(&custom).unwrap();
         assert_eq!(db.load_settings().unwrap(), custom);

@@ -60,6 +60,30 @@ jobs:
         with:
           tool: cargo-apk
 
+      - name: Configure APK signing keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > release.keystore
+            KS_PASS="$KEYSTORE_PASSWORD"
+            echo "Using release keystore from GitHub Secrets"
+          else
+            KS_PASS="android-ci-$(date +%s)"
+            keytool -genkeypair -v -keystore release.keystore -alias androidkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KS_PASS" -keypass "$KS_PASS" \
+              -dname "CN=TachiyomiDNP Rust CI, O=TachiyomiDNP, C=ID"
+            echo "WARNING: KEYSTORE_BASE64 not set; generated ephemeral CI signing keystore"
+          fi
+          cat >> Cargo.toml <<EOF
+
+          [package.metadata.android.signing.release]
+          path = "release.keystore"
+          keystore_password = "${KS_PASS}"
+          EOF
+
       - name: Build arm64-v8a APK
         run: cargo apk build --release --lib
 
